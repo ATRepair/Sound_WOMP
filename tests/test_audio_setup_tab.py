@@ -1,0 +1,28 @@
+import asyncio, os
+from playwright.async_api import async_playwright
+async def m():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(args=["--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"]); pg=await b.new_page(viewport={"width":1300,"height":950})
+        errs=[]; pg.on("pageerror",lambda e:errs.append(str(e))); pg.on("console",lambda m:errs.append(m.text) if m.type=="error" else None)
+        await pg.goto("file://"+os.path.abspath("Sound-WOMP.html")); await pg.wait_for_timeout(800); await pg.mouse.click(5,600)
+        await pg.click("#setBtn"); print("tabs:", await pg.locator(".stabs button").all_inner_texts())
+        await pg.click("[data-goto-tab=audio]"); await pg.wait_for_timeout(300)
+        print("audio tab visible:", await pg.locator("#ioPanel").is_visible())
+        print("status before:", (await pg.locator("#ioStat").inner_text()).replace("\n"," | "))
+        if await pg.locator("#ioPerm").is_visible(): await pg.click("#ioPerm"); await pg.wait_for_timeout(600)
+        print("status after allow:", (await pg.locator("#ioStat").inner_text()).replace("\n"," | "))
+        print("headset wording:", await pg.locator(".stepbox", has_text="Step 3 of 6").locator("li").nth(1).inner_text(), "| speaker box visible:", await pg.locator(".stepbox.w-sp").is_visible())
+        await pg.screenshot(path="tests/out/v16_headset.png")
+        await pg.click("[data-uses=speakers]"); await pg.wait_for_timeout(200)
+        print("speaker wording:", await pg.locator(".stepbox", has_text="Step 3 of 6").locator("li").nth(1).inner_text(), "| speaker box visible:", await pg.locator(".stepbox.w-sp").is_visible())
+        await pg.locator(".stepbox.w-sp").scroll_into_view_if_needed(); await pg.screenshot(path="tests/out/v16_speakers.png")
+        await pg.locator(".stepbox", has_text="Step 3 of 6").locator("[data-goto-tab=general]").click(); print("open General button:", await pg.locator("[data-stpanel=general]").is_visible())
+        await pg.click("[data-stab=audio]"); await pg.click("#ioOpenMixer"); await pg.wait_for_timeout(200)
+        print("mixer opened, settings closed:", not await pg.locator("#mixer").get_attribute("class") or "hidden" not in (await pg.locator("#mixer").get_attribute("class")), not await pg.locator("#setDlg").evaluate("d=>d.open"))
+        await pg.click("[data-mic-on]"); await pg.wait_for_timeout(800)
+        await pg.click("#setBtn"); await pg.click("[data-stab=audio]"); await pg.wait_for_timeout(200)
+        print("mic row now:", [l for l in (await pg.locator("#ioStat").inner_text()).split("\n") if "MIC" in l or "On" in l][:2])
+        await pg.reload(); await pg.wait_for_timeout(800); await pg.click("#setBtn"); await pg.click("[data-stab=audio]"); await pg.wait_for_timeout(200)
+        print("speaker choice remembered:", "sp" in (await pg.locator("#ioPanel").get_attribute("class")))
+        print("errors", errs); await b.close()
+asyncio.run(m())

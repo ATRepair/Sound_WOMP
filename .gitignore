@@ -1,0 +1,12 @@
+# test output (screenshots) and Python caches
+tests/out/
+__pycache__/
+*.pyc
+
+# a local resources folder created by the app when testing
+resources/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
