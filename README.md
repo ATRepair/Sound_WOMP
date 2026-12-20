@@ -28,7 +28,7 @@ It is a single HTML file. There is nothing to build and no server: open it in Mi
 
 ## Quick start
 
-1. Download [`Sound-WOMP.html`](Sound-WOMP.html), or the revision-named file from the [latest release](../../releases/latest), into a folder of its own, for example `Documents\Sound WOMP\`.
+1. Download [`Sound-WOMP.html`](Sound-WOMP.html) (open it, then use the **Download raw file** button) into a folder of its own, for example `Documents\Sound WOMP\`.
 2. Double-click it to open it in Edge or Chrome.
 3. Open **⚙ Settings → 🎧 Audio I/O Setup** and follow the six steps. You'll install the free VB-Audio Virtual Cable once, and point your meeting app's microphone at it.
 4. Optional: in **⚙ Settings → General → Resources folder**, connect the folder that holds the app, so your clips are also kept as real files.
@@ -81,7 +81,7 @@ The tests drive the real app in headless Chromium with simulated audio devices (
 
 ## Versioning
 
-Revisions are numbered `Rev1.01.xx`, and the last number goes up with each delivered change. The current revision is shown in the app header and in `APP_REV` inside the file. Each revision is tagged in git and published as a release with the file named `Sound WOMP Rev1.01.xx.html`.
+Revisions are numbered `Rev1.01.xx`, and the last number goes up with each delivered change. The current revision is shown in the app header and in `APP_REV` inside the file. Revisions can also be published as GitHub releases, with the file named `Sound WOMP Rev1.01.xx.html`.
 
 ## Third-party services and software
 
